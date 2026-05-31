@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FoodSaver System Documentation and Submission Evidence</title>
+<style>
+  @page { size: letter; margin: 1in; }
+  body { width: 6.5in; margin: 0 auto; font-family: Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.25; color: #172333; }
+  h1 { margin: 18pt 0 10pt; font-size: 16pt; line-height: 1.12; color: #2e74b5; page-break-after: avoid; }
+  h2 { margin: 14pt 0 7pt; font-size: 13pt; line-height: 1.15; color: #2e74b5; page-break-after: avoid; }
+  h3 { margin: 10pt 0 5pt; font-size: 12pt; color: #1f4d78; page-break-after: avoid; }
+  p { margin: 0 0 6pt; }
+  ul, ol { margin: 4pt 0 7pt 0.38in; padding-left: 0.15in; }
+  li { margin: 0 0 4pt; }
+  .cover { margin-top: 58pt; margin-bottom: 34pt; }
+  .kicker { font-size: 10pt; font-weight: bold; letter-spacing: 1pt; text-transform: uppercase; color: #2e74b5; margin-bottom: 10pt; }
+  .title { color: #0b2545; font-size: 29pt; font-weight: bold; line-height: 1.08; margin: 0 0 8pt; }
+  .subtitle { color: #476177; font-size: 14pt; margin: 0 0 25pt; }
+  .meta { width: 6.5in; border-collapse: collapse; margin: 0 0 25pt; }
+  .meta td { border-top: 1px solid #d7e0ea; padding: 7pt 8pt; }
+  .meta .label { width: 1.55in; background: #f2f4f7; color: #1f4d78; font-weight: bold; }
+  .callout { background: #f4f6f9; border-left: 4px solid #2e74b5; padding: 10pt 12pt; margin: 10pt 0 14pt; }
+  table.grid { border-collapse: collapse; width: 6.5in; table-layout: fixed; margin: 7pt 0 13pt; }
+  table.grid th { border: 1px solid #aebdcd; background: #e8eef5; color: #0b2545; font-weight: bold; padding: 6pt; text-align: left; vertical-align: middle; }
+  table.grid td { border: 1px solid #c6d1dd; padding: 6pt; vertical-align: middle; }
+  .small { font-size: 9.5pt; color: #526477; }
+  .status-pass { color: #1f5f45; font-weight: bold; }
+  .status-blocked { color: #8a5400; font-weight: bold; }
+  .check { font-weight: bold; color: #1f5f45; }
+  pre { margin: 6pt 0 12pt; padding: 9pt; border: 1px solid #d7e0ea; background: #f4f6f9; font-family: Consolas, monospace; font-size: 9.5pt; }
+  .figure { margin: 10pt 0 16pt; page-break-inside: avoid; }
+  .figure.mobile { page-break-before: always; }
+  .figure img { display: block; margin: 6pt auto; border: 1px solid #cfdae5; }
+  .figure.desktop img { width: 6in; height: 5in; }
+  .figure.mobile img { width: 2.2in; height: 6.14in; }
+  .caption { font-size: 9.5pt; color: #526477; margin-top: 5pt; }
+  .pagebreak { page-break-before: always; }
+  .footer-note { border-top: 1px solid #d7e0ea; margin-top: 22pt; padding-top: 8pt; color: #526477; font-size: 9.5pt; }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <p class="kicker">System Documentation and Submission Evidence</p>
+    <p class="title">FoodSaver</p>
+    <p class="subtitle">A surplus food rescue website for customers, restaurants and administrators</p>
+    <table class="meta">
+      <tr><td class="label">Technology</td><td>React (Vite), PHP REST-style API and MySQL/MariaDB</td></tr>
+      <tr><td class="label">Document date</td><td>25 May 2026</td></tr>
+      <tr><td class="label">Prepared for</td><td>Assessment submission package</td></tr>
+      <tr><td class="label">Evidence state</td><td>Frontend build and responsive UI verified locally; full-stack and GitHub evidence outstanding before final upload</td></tr>
+    </table>
+    <div class="callout"><b>Submission note.</b> This report clearly identifies what has been verified and what must still be run on a computer with Apache/PHP/MySQL and GitHub access. It does not claim unperformed tests.</div>
+  </div>
+
+  <h1>1. Project Overview</h1>
+  <p>FoodSaver is a web system intended to reduce restaurant food waste by connecting customers with discounted or donated surplus food. Customers find and reserve meals for pickup; restaurants manage listings and hygiene records; administrators monitor platform and compliance information.</p>
+  <h2>1.1 Main Roles and Functions</h2>
+  <table class="grid">
+    <col style="width:1.35in"><col style="width:5.15in">
+    <tr><th>Role</th><th>Main functions</th></tr>
+    <tr><td>Customer</td><td>Register/login, search and favourite food, reserve a pickup slot, use demo checkout, track order status, submit reviews and hygiene concerns.</td></tr>
+    <tr><td>Restaurant</td><td>Create and manage listings, set availability, review reservations, update order progress, maintain hygiene SOP checks and certificates.</td></tr>
+    <tr><td>Administrator</td><td>Monitor platform records, hygiene compliance and customer concerns.</td></tr>
+  </table>
+  <h2>1.2 Included Source Code</h2>
+  <table class="grid">
+    <col style="width:1.55in"><col style="width:2.0in"><col style="width:2.95in">
+    <tr><th>Area</th><th>Location</th><th>Purpose</th></tr>
+    <tr><td>Frontend</td><td>frontend/src/</td><td>React interface, role portals and styling</td></tr>
+    <tr><td>Backend</td><td>backend/api/</td><td>PHP endpoints for main workflows</td></tr>
+    <tr><td>Database</td><td>database/foodsaver.sql</td><td>Schema and demonstration seed records</td></tr>
+    <tr><td>Setup notes</td><td>README.txt</td><td>Concise installation and Git commands</td></tr>
+  </table>
+
+  <h1 class="pagebreak">2. Installation Manual</h1>
+  <h2>2.1 Requirements</h2>
+  <ol>
+    <li>Windows computer with WAMPServer or XAMPP providing Apache, PHP 8 or later, and MySQL/MariaDB.</li>
+    <li>Node.js 18 or later with npm, and a current browser such as Chrome or Edge.</li>
+    <li>Git and a GitHub account for compulsory version-control evidence.</li>
+  </ol>
+  <h2>2.2 Installation Procedure</h2>
+  <ol>
+    <li>Extract the submitted ZIP and copy <b>FoodSaver1</b> into the local Apache document root.</li>
+  </ol>
+  <table class="grid">
+    <col style="width:1.65in"><col style="width:4.85in">
+    <tr><th>Local stack</th><th>Destination folder</th></tr>
+    <tr><td>WAMPServer</td><td>C:/wamp64/www/FoodSaver1</td></tr>
+    <tr><td>XAMPP</td><td>C:/xampp/htdocs/FoodSaver1</td></tr>
+  </table>
+  <ol start="2">
+    <li>Start Apache and MySQL, then open <b>http://localhost/phpmyadmin</b>.</li>
+    <li>Import <b>FoodSaver1/database/foodsaver.sql</b>. This creates <b>foodsaver_db</b> and demonstration records.</li>
+    <li>Check <b>backend/config/db.php</b>. Defaults are host <b>localhost</b>, database <b>foodsaver_db</b>, username <b>root</b> and a blank password. Change them if the installation differs.</li>
+    <li>Open a terminal in <b>FoodSaver1/frontend</b> and run <b>npm install</b>.</li>
+    <li>Copy <b>.env.example</b> to <b>.env.local</b>. Keep the default below when Apache is on its standard port and the folder remains FoodSaver1.</li>
+  </ol>
+  <pre>VITE_API_URL=http://localhost/FoodSaver1/backend/api</pre>
+  <p>When Apache uses another port or project path, set the actual backend URL, for example:</p>
+  <pre>VITE_API_URL=http://localhost:8080/FoodSaver1/backend/api</pre>
+  <ol start="7">
+    <li>Run <b>npm run dev</b>, then open the Vite address shown in the terminal, normally <b>http://localhost:5173</b>.</li>
+    <li>Confirm Browse displays seeded database listings before proceeding with workflow testing.</li>
+  </ol>
+  <h2>2.3 Installation Acceptance Checks</h2>
+  <table class="grid">
+    <col style="width:1.55in"><col style="width:3.3in"><col style="width:1.65in">
+    <tr><th>Check</th><th>Expected result</th><th>Evidence</th></tr>
+    <tr><td>Home page</td><td>Branded FoodSaver interface opens without layout errors.</td><td>Screenshot</td></tr>
+    <tr><td>Browse page</td><td>Seeded listings load from MySQL through PHP API.</td><td>Screenshot</td></tr>
+    <tr><td>Customer login</td><td>Customer portal becomes available.</td><td>Test record</td></tr>
+    <tr><td>Restaurant login</td><td>Listing and SOP functions become available.</td><td>Test record</td></tr>
+    <tr><td>Build</td><td><b>npm run build</b> completes without errors.</td><td>Terminal image</td></tr>
+  </table>
+  <h2>2.4 Troubleshooting</h2>
+  <table class="grid">
+    <col style="width:1.75in"><col style="width:2.05in"><col style="width:2.7in">
+    <tr><th>Problem</th><th>Likely cause</th><th>Resolution</th></tr>
+    <tr><td>Browse is empty</td><td>API URL, Apache, MySQL or SQL import issue</td><td>Check .env.local, services and imported database; restart Vite.</td></tr>
+    <tr><td>API request fails</td><td>Apache uses a different port/path</td><td>Update VITE_API_URL to the installed backend URL.</td></tr>
+    <tr><td>Database connection failed</td><td>Different local credentials</td><td>Edit backend/config/db.php to match MySQL.</td></tr>
+    <tr><td>npm is unavailable</td><td>Node.js absent</td><td>Install Node.js LTS and reopen the terminal.</td></tr>
+  </table>
+
+  <h1 class="pagebreak">3. User Manual</h1>
+  <h2>3.1 Navigation</h2>
+  <p>The navigation bar provides <b>Browse</b>, <b>Contact</b> and <b>Login</b>. Authenticated users gain access to the portal corresponding to their role. The homepage contains food search, quick actions and sustainability indicators.</p>
+  <h2>3.2 Customer Instructions</h2>
+  <ol>
+    <li>Select <b>Create Account</b>, choose Customer, enter required details and register; then log in.</li>
+    <li>Select <b>Browse</b>, and search or filter discounted surplus food listings.</li>
+    <li>Choose a pickup time and quantity, optionally save a favourite, and select <b>Reserve</b>.</li>
+    <li>Record the pickup code shown after reservation.</li>
+    <li>In the Customer Portal, select <b>Pay</b> for a paid listing and complete the simulated checkout.</li>
+    <li>Track order status until ready for pickup, then provide feedback or report a hygiene concern if appropriate.</li>
+  </ol>
+  <h2>3.3 Restaurant Instructions</h2>
+  <ol>
+    <li>Register as Restaurant with business information, and log in.</li>
+    <li>Create a listing including food details, quantity, pricing, pickup windows and expiry date.</li>
+    <li>Complete required hygiene/SOP checks and optionally provide an approved image or certificate.</li>
+    <li>Set availability, manage incoming reservations and update each order progress stage.</li>
+    <li>Review feedback and hygiene reports; keep SOP information current when a listing changes.</li>
+  </ol>
+  <h2>3.4 Administrator Instructions</h2>
+  <ol>
+    <li>Log in with an authorised administrator account and open the Admin portal.</li>
+    <li>Review platform records, hygiene status and customer concerns.</li>
+    <li>Follow up records flagged for compliance attention.</li>
+  </ol>
+  <div class="callout"><b>Safe demonstration note.</b> Checkout is a demonstration flow and states that no real card is charged. Do not enter actual card information during assessment demonstrations.</div>
+
+  <h1 class="pagebreak">4. Verified Interface Screenshots</h1>
+  <div class="figure desktop first">
+    <h2>Figure 1. Homepage - Desktop Layout</h2>
+    <p>This live frontend screenshot shows navigation, core purpose, search entry point, role summaries and the sustainability panel presentation.</p>
+    <img src="screenshots/01-home-desktop.png" alt="FoodSaver desktop homepage">
+    <p class="caption">Captured from the locally running Vite frontend on 25 May 2026.</p>
+  </div>
+  <div class="figure mobile">
+    <h2 class="pagebreak">Figure 2. Homepage - Responsive Mobile Layout</h2>
+    <p>This live frontend screenshot demonstrates reflow of the primary actions and summary cards at a narrow browser width.</p>
+    <img src="screenshots/02-home-mobile.png" alt="FoodSaver mobile homepage">
+    <p class="caption">Captured from the locally running Vite frontend on 25 May 2026.</p>
+  </div>
+  <h2>Additional Screenshots Required for Final Submission</h2>
+  <p>After installing the full stack, add screenshots of Browse listings, a customer reservation/pickup code, restaurant listing/SOP controls, the Admin compliance view, and the GitHub repository commit history.</p>
+  <p class="small">PHP/MySQL services were not available in this workspace, so database-backed screenshots are correctly listed as outstanding and are not simulated here.</p>
+
+  <h1 class="pagebreak">5. Testing Table</h1>
+  <h2>5.1 Verification Completed in This Workspace</h2>
+  <table class="grid">
+    <col style="width:0.43in"><col style="width:1.0in"><col style="width:2.45in"><col style="width:2.0in"><col style="width:0.62in">
+    <tr><th>ID</th><th>Area</th><th>Procedure and expected result</th><th>Actual result/evidence</th><th>Status</th></tr>
+    <tr><td>T01</td><td>Portability</td><td>Replace machine-specific API path with deployable environment setting.</td><td>VITE_API_URL is supported and .env.example supplied.</td><td class="status-pass">Pass</td></tr>
+    <tr><td>T02</td><td>Build</td><td>Run npm.cmd run build; frontend should compile.</td><td>Vite v8.0.14 compiled 1,738 modules successfully.</td><td class="status-pass">Pass</td></tr>
+    <tr><td>T03</td><td>Desktop UI</td><td>Load live homepage at desktop viewport; layout should display clearly.</td><td>Figure 1 captured and inspected.</td><td class="status-pass">Pass</td></tr>
+    <tr><td>T04</td><td>Mobile UI</td><td>Load live homepage narrowly; controls should reflow.</td><td>Figure 2 captured and inspected.</td><td class="status-pass">Pass</td></tr>
+    <tr><td>T05</td><td>Backend</td><td>Run PHP/MySQL workflows.</td><td>PHP/MySQL not detected in this workspace.</td><td class="status-blocked">Pending</td></tr>
+    <tr><td>T06</td><td>GitHub</td><td>Confirm repository history and push.</td><td>Git not detected in this workspace.</td><td class="status-blocked">Pending</td></tr>
+  </table>
+  <h2>5.2 Full-Stack Acceptance Tests Before Upload</h2>
+  <table class="grid">
+    <col style="width:0.43in"><col style="width:1.28in"><col style="width:3.35in"><col style="width:1.44in">
+    <tr><th>ID</th><th>Area</th><th>Procedure and expected result</th><th>Result/evidence</th></tr>
+    <tr><td>T07</td><td>Installation</td><td>Install on a separate computer; Browse returns seeded listings.</td><td>To complete</td></tr>
+    <tr><td>T08</td><td>Account</td><td>Register/login as a customer; Customer Portal loads.</td><td>To complete</td></tr>
+    <tr><td>T09</td><td>Browse</td><td>Search/filter food; matching listings display.</td><td>To complete</td></tr>
+    <tr><td>T10</td><td>Reservation</td><td>Reserve quantity and pickup slot; code is produced.</td><td>To complete</td></tr>
+    <tr><td>T11</td><td>Checkout</td><td>Use demo values only; receipt/confirmation displays.</td><td>To complete</td></tr>
+    <tr><td>T12</td><td>Restaurant</td><td>Create listing with SOP; listing/SOP display.</td><td>To complete</td></tr>
+    <tr><td>T13</td><td>Order status</td><td>Restaurant updates progress; customer sees status.</td><td>To complete</td></tr>
+    <tr><td>T14</td><td>Safety/review</td><td>Submit review and concern; records display.</td><td>To complete</td></tr>
+    <tr><td>T15</td><td>Admin</td><td>Inspect compliance view with authorised account.</td><td>To complete</td></tr>
+    <tr><td>T16</td><td>Version control</td><td>Push commits; GitHub history page shows work.</td><td>To complete</td></tr>
+  </table>
+
+  <h1 class="pagebreak">6. Weekly Implementation Plan</h1>
+  <p>This schedule can be aligned to the actual teaching period. Add commit IDs, screenshots and test sheets for each completed week.</p>
+  <table class="grid">
+    <col style="width:0.48in"><col style="width:1.45in"><col style="width:2.5in"><col style="width:2.07in">
+    <tr><th>Week</th><th>Focus</th><th>Deliverables and evidence</th><th>Status at document date</th></tr>
+    <tr><td>1</td><td>Requirements</td><td>Purpose, roles, functional/safety requirements; first commit.</td><td>Record existing evidence</td></tr>
+    <tr><td>2</td><td>Architecture/data</td><td>Schema SQL, API and navigation design.</td><td>SQL/code present</td></tr>
+    <tr><td>3</td><td>Authentication/UI</td><td>Registration, login and role navigation screenshots.</td><td>Code present; retest</td></tr>
+    <tr><td>4</td><td>Marketplace</td><td>Listings, search, pickup slots and reservation tests.</td><td>Code present; retest</td></tr>
+    <tr><td>5</td><td>Hygiene flow</td><td>Restaurant listing and SOP/compliance evidence.</td><td>Code present; retest</td></tr>
+    <tr><td>6</td><td>Advanced flows</td><td>Demo checkout, feedback/report and admin evidence.</td><td>Code present; retest</td></tr>
+    <tr><td>7</td><td>Quality/portability</td><td>Configurable API, build output, screenshots, second-computer test.</td><td>Part completed</td></tr>
+    <tr><td>8</td><td>Submission/Git</td><td>Manuals, testing, DOCX, ZIP, GitHub URL/history screenshot.</td><td>Docs prepared; Git pending</td></tr>
+  </table>
+
+  <h1 class="pagebreak">7. GitHub and Version-Control Evidence</h1>
+  <div class="callout"><b>Compulsory item still to complete.</b> Version control cannot be replaced by submitting only a ZIP. Git was not installed or available in this workspace on 25 May 2026. Push the project on a Git-enabled computer and add repository proof before submitting.</div>
+  <h2>7.1 Suggested Commit Workflow</h2>
+  <pre>git init
+git add .gitignore FoodSaver1
+git commit -m "Create FoodSaver application submission baseline"
+git branch -M main
+git remote add origin https://github.com/YOUR-USERNAME/FoodSaver.git
+git push -u origin main</pre>
+  <p>After completing final acceptance tests and screenshots:</p>
+  <pre>git add FoodSaver1
+git commit -m "Add manuals, testing evidence and final screenshots"
+git push</pre>
+  <h2>7.2 Evidence Completion Fields</h2>
+  <table class="grid">
+    <col style="width:2.25in"><col style="width:4.25in">
+    <tr><th>Required evidence</th><th>Student completion field</th></tr>
+    <tr><td>GitHub repository URL</td><td>https://github.com/________________________/FoodSaver</td></tr>
+    <tr><td>Main branch name</td><td>main</td></tr>
+    <tr><td>Initial code commit ID</td><td>________________________________________</td></tr>
+    <tr><td>Documentation/testing commit ID</td><td>________________________________________</td></tr>
+    <tr><td>History screenshot inserted</td><td>Yes / No</td></tr>
+  </table>
+  <p class="small">Do not commit node_modules, local environment credentials, uploaded private files or database passwords. The supplied .gitignore excludes common local/generated material.</p>
+
+  <h1>8. Submission Checklist</h1>
+  <table class="grid">
+    <col style="width:2.0in"><col style="width:1.45in"><col style="width:3.05in">
+    <tr><th>Item</th><th>Prepared now</th><th>Final action before uploading</th></tr>
+    <tr><td>Source code and SQL</td><td class="check">Yes</td><td>Retain folders in final ZIP; verify import.</td></tr>
+    <tr><td>Portable API configuration</td><td class="check">Yes</td><td>Use correct .env.local on test machine.</td></tr>
+    <tr><td>Installation/user manual</td><td class="check">Yes</td><td>Check instructions in full-stack test.</td></tr>
+    <tr><td>Screenshots</td><td>Partial</td><td>Add data workflows and GitHub history.</td></tr>
+    <tr><td>Testing table</td><td class="check">Yes</td><td>Fill outcomes for T07-T16.</td></tr>
+    <tr><td>Weekly plan</td><td class="check">Yes</td><td>Align evidence to actual development record.</td></tr>
+    <tr><td>GitHub/version control</td><td>Instructions</td><td>Push repo; insert URL and screenshot.</td></tr>
+    <tr><td>Word report and ZIP</td><td class="check">Prepared</td><td>Update both after final evidence.</td></tr>
+  </table>
+  <h2>9. Verification Statement</h2>
+  <p>On 25 May 2026, the frontend configuration was made portable through an environment-configurable backend URL, the React frontend successfully completed a production Vite build, and desktop/mobile homepage screenshots were captured from a running local frontend and visually checked. Live PHP/MySQL workflows and GitHub history were not available in this workspace and are explicitly identified as required pre-submission validation.</p>
+  <p class="footer-note">FoodSaver System Documentation and Submission Evidence | Prepared 25 May 2026</p>
+</body>
+</html>
